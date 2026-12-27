@@ -1,0 +1,8 @@
+<resources>
+    <string name="privacy_title">Privacy and data</string>
+    <string name="privacy_summary">QuietLock uses Usage Access and a lock overlay to detect which app opens and ask for your PIN for selected apps. It cannot read screen contents. Your app selections, PIN verification data and settings stay on this device. Your recovery email is encrypted on this phone. Google Apps Script processes your email to send verification codes. If you opt in, the app owner also keeps a registration record in a private spreadsheet. Clearing local data does not erase that record. To stop monitoring, turn off App monitoring in Settings.</string>
+    <string name="open_usage">Open Usage Access settings</string>
+    <string name="erase_help">To delete all QuietLock data, open App info and choose Storage, then Clear storage or Clear data. This removes your PIN, app selections and settings. Selected apps will no longer be protected.</string>
+    <string name="manage_storage">Open App info</string>
+</resources>
+
