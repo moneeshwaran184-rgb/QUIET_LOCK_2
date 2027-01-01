@@ -43,6 +43,9 @@ class MonitorService : Service() {
             "com.android.packageinstaller"
         )
 
+        // Settings hides TYPE_APPLICATION_OVERLAY windows, so lock it with UnlockActivity.
+        val OVERLAY_BLOCKING_PACKAGES = setOf("com.android.settings")
+
         private const val POLL_INTERVAL_MS = 250L
 
         @Suppress("DEPRECATION")
@@ -278,28 +281,36 @@ class MonitorService : Service() {
             // The system uninstaller hides TYPE_APPLICATION_OVERLAY windows, so use
             // the full-screen PIN Activity on top of the uninstall dialog.
             hideOverlay()
-            showUninstallActivity(pkg)
+            showLockActivity(pkg, uninstall = true)
             return
         }
-        if (lockActivityTarget != null) lockActivityTarget = null
+        if (lockActivityTarget != null && lockActivityTarget != pkg) lockActivityTarget = null
 
         val shouldLock = pkg in vault.locked && vault.configured &&
             policy.enter(pkg, elapsed, defaultDelay)
         if (!shouldLock) {
+            if (lockActivityTarget != null) lockActivityTarget = null
             hideOverlay()
             return
         }
+        if (pkg in OVERLAY_BLOCKING_PACKAGES) {
+            // Settings hides non-system overlays, so cover it with the PIN Activity.
+            hideOverlay()
+            showLockActivity(pkg, uninstall = false)
+            return
+        }
+        lockActivityTarget = null
         showOverlay(pkg, "App locked")
     }
 
-    private fun showUninstallActivity(pkg: String) {
+    private fun showLockActivity(pkg: String, uninstall: Boolean) {
         if (lockActivityTarget == pkg) return
         lockActivityTarget = pkg
         try {
             startActivity(
                 Intent(this, UnlockActivity::class.java)
                     .putExtra("package", pkg)
-                    .putExtra("uninstall", true)
+                    .putExtra("uninstall", uninstall)
                     .addFlags(
                         Intent.FLAG_ACTIVITY_NEW_TASK or
                             Intent.FLAG_ACTIVITY_CLEAR_TOP or
@@ -307,7 +318,7 @@ class MonitorService : Service() {
                     )
             )
         } catch (e: Exception) {
-            Log.w("QuietLock", "Could not start uninstall PIN screen", e)
+            Log.w("QuietLock", "Could not start lock PIN screen", e)
             lockActivityTarget = null
         }
     }

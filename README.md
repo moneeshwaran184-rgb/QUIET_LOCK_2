@@ -18,7 +18,7 @@ PIN verification uses salted PBKDF2-HMAC-SHA256 with 210,000 iterations, with th
 
 See [email setup](recovery/SETUP.md). The original verified email is encrypted locally using Android Keystore. Forgot PIN requires a one-time email code. Known-PIN changes and normal unlocks work offline. Older installations require the existing PIN before the first email can be linked.
 
-Monitoring polls recent usage events locally while the screen is unlocked. Small app icons load on a background thread. Lazy lists limit screen rendering work. When an app uninstall is attempted, a PIN prompt covers the system uninstall dialog: the correct PIN reveals the uninstall dialog for that uninstall, while Back or leaving the prompt cancels it. Normal app installs are not prompted. Version 1.9.1 checks the release site only when you tap Settings → Check for updates. The app offers Download APK or Not now when a higher version code is available. APK downloads open in your browser. Email setup, recovery, and the in-app uninstall verification use the network.
+Monitoring polls recent usage events locally while the screen is unlocked. Small app icons load on a background thread. Lazy lists limit screen rendering work. When an app uninstall is attempted, a PIN prompt covers the system uninstall dialog: the correct PIN reveals the uninstall dialog for that uninstall, while Back or leaving the prompt cancels it. Normal app installs are not prompted. Version 1.9.2 checks the release site only when you tap Settings → Check for updates. The app offers Download APK or Not now when a higher version code is available. APK downloads open in your browser. Email setup, recovery, and the in-app uninstall verification use the network.
 
 ## Boundaries
 

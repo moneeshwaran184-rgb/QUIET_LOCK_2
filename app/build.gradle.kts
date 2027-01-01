@@ -11,8 +11,8 @@ android {
   minSdk = 26
   targetSdk = 35
   val candidate = providers.gradleProperty("quietlockCandidate").orNull == "true"
-  versionCode = if (candidate) 17 else 18
-  versionName = if (candidate) "1.9.1-rc1" else "1.9.1"
+  versionCode = if (candidate) 18 else 19
+  versionName = if (candidate) "1.9.2-rc1" else "1.9.2"
   val otpUrl = providers.gradleProperty("quietlockOtpUrl").orNull?.trim().orEmpty()
   require(otpUrl.isEmpty() || otpUrl.matches(Regex("https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec"))) {
    "quietlockOtpUrl must be the Apps Script web app /exec URL"
